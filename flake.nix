@@ -1,21 +1,17 @@
 {
   description = "Catppuccin userstyle for Tangled";
 
-  inputs = {
-    flake-parts.url = "github:hercules-ci/flake-parts";
-    import-tree.url = "github:vic/import-tree";
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
-
-  outputs = inputs @ {
-    flake-parts,
-    import-tree,
-    ...
-  }:
+  outputs = {self, ...} @ args: let
+    inputs =
+      (import ./.tack {
+        overrides = args.tackOverrides or {};
+        flakeInputs = args;
+      })
+      // {
+        self = self // {inherit inputs;};
+      };
+    inherit (inputs) flake-parts import-tree;
+  in
     flake-parts.lib.mkFlake {inherit inputs;} {
       systems = ["x86_64-linux" "aarch64-linux"];
       imports = [(import-tree ./nix/modules)];
