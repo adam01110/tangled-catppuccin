@@ -12,7 +12,7 @@
   in {
     treefmt = {
       projectRootFile = "flake.nix";
-      settings.global.excludes = ["node_modules/**" ".test-output/**" "tests/fixtures/**" ".tack/default.nix"];
+      settings.global.excludes = ["node_modules/**" ".test-output/**" "tests/fixtures/**" ".tack/default.nix" ".tack/pins.lock.json"];
 
       programs = {
         alejandra.enable = true;
