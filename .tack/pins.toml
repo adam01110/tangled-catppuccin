@@ -1,5 +1,3 @@
-# tack-managed dependency pins
-
 [all_follow]
 nixpkgs = "nixpkgs"
 
