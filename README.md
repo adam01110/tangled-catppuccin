@@ -16,13 +16,13 @@ style](https://tangled.org/csw.im/tangled-catppuccin) for use in
 [![Tangled](https://img.shields.io/badge/Tangled-Svelte%20appview-83a598?style=flat-square&labelColor=504945&logo=tangled&logoColor=ebdbb2)](https://tangled.org)
 
 [Install](#install) - [Settings](#settings) - [Development](#development) - [Compatibility](#compatibility)
+</div>
+
+<!-- rumdl-enable MD023 MD033 MD041 -->
 
 The style themes Tangled's Svelte frontend. It leaves the layout, images, label
 colors, and truecolor logs unchanged. Support for the retired Go appview has
 been removed.
-</div>
-
-<!-- rumdl-enable MD023 MD033 MD041 -->
 
 ## Install
 
