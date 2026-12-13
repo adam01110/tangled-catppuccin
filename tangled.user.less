@@ -2,7 +2,7 @@
 @name tangled.org Catppuccin
 @description A Catppuccin theme for Tangled, the Atmosphere social coding platform.
 @namespace csw.im
-@version 1.3.0
+@version 1.4.0
 @author csw.im <cswimr@csw.im> (https://tangled.org/csw.im)
 @homepageURL https://tangled.org/csw.im/tangled-catppuccin
 @supportURL https://tangled.org/csw.im/tangled-catppuccin/issues
@@ -74,6 +74,7 @@
     --color-background-strong: @surface1 !important;
     --color-background-canvas: @mantle !important;
     --color-background-highlight: fade(@yellow, 20%) !important;
+    --color-background-destructive: @red !important;
     --color-background-emphasis: @accent !important;
     --color-background-navigation-frame: @mantle !important;
     --color-background-navigation-item: @base !important;
@@ -83,6 +84,9 @@
     --color-foreground-placeholder: @overlay2 !important;
     --color-foreground-disabled: @overlay0 !important;
     --color-foreground-on-emphasis: @base !important;
+    --color-foreground-on-destructive: @base !important;
+    --color-foreground-on-success-emphasis: @base !important;
+    --color-foreground-on-info-emphasis: @base !important;
     --color-foreground-inverted: @base !important;
     --color-foreground-highlight: @yellow !important;
     --color-foreground-link-default: @accent !important;
@@ -100,6 +104,7 @@
     --color-border-danger: @red !important;
     --color-border-danger-subtle: fade(@red, 30%) !important;
     --color-border-navigation-item-active: @surface1 !important;
+    --color-border-range: fade(@blue, 30%) !important;
     --color-background-success-subtle: fade(@green, 15%) !important;
     --color-background-success-subtle-hover: fade(@green, 25%) !important;
     --color-background-success-emphasis: @green !important;
@@ -132,7 +137,9 @@
     --color-background-info-emphasis-hover: darken(@blue, 5%) !important;
     --color-foreground-info: @blue !important;
     --color-foreground-info-strong: @blue !important;
-    --color-foreground-info-disabled: fade(@blue, 50%) !important;
+    --color-foreground-created-commit: @teal !important;
+    --color-foreground-target-branch: @blue !important;
+    --color-foreground-pull-branch: @mauve !important;
     --color-foreground-link-info: @blue !important;
     --color-foreground-link-info-hover: @blue !important;
     --color-foreground-danger-subtle: @maroon !important;

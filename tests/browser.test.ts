@@ -29,7 +29,13 @@ const fixture = `
 <div id="search-shell" class="input-field"><input id="header-search" placeholder="Search..."></div>
 <a href="#" id="join" data-variant="primary" class="emphasis">Join now</a>
 <button id="join-disabled" disabled data-variant="primary" class="emphasis">Join now</button>
-<div id="success-status" class="bg-background-success-emphasis">Success</div>
+<div id="success-status" class="bg-background-success-emphasis" style="color: var(--color-foreground-on-success-emphasis)">Success</div>
+<div id="destructive-status" style="background-color: var(--color-background-destructive); color: var(--color-foreground-on-destructive)">Destructive</div>
+<div id="info-status" style="background-color: var(--color-background-info-emphasis); color: var(--color-foreground-on-info-emphasis)">Information</div>
+<span id="created-commit" style="color: var(--color-foreground-created-commit)">Created</span>
+<span id="target-branch" style="color: var(--color-foreground-target-branch)">Target</span>
+<span id="pull-branch" style="color: var(--color-foreground-pull-branch)">Pull</span>
+<span id="range-border" style="border: 1px solid var(--color-border-range)">Range</span>
 <button class="emphasis" data-variant="destructive" id="destructive">Delete</button>
 <a class="emphasis" data-variant="primary" aria-disabled="true" id="aria-disabled">Unavailable</a>
 <span><input type="checkbox" id="disabled-check" disabled checked></span>
@@ -52,6 +58,7 @@ const palettes = {
     text: "#4c4f69",
     mauve: "#8839ef",
     blue: "#1e66f5",
+    teal: "#179299",
     green: "#40a02b",
     red: "#d20f39",
   },
@@ -61,6 +68,7 @@ const palettes = {
     text: "#c6d0f5",
     mauve: "#ca9ee6",
     blue: "#8caaee",
+    teal: "#81c8be",
     green: "#a6d189",
     red: "#e78284",
   },
@@ -70,6 +78,7 @@ const palettes = {
     text: "#cad3f5",
     mauve: "#c6a0f6",
     blue: "#8aadf4",
+    teal: "#8bd5ca",
     green: "#a6da95",
     red: "#ed8796",
   },
@@ -79,6 +88,7 @@ const palettes = {
     text: "#cdd6f4",
     mauve: "#cba6f7",
     blue: "#89b4fa",
+    teal: "#94e2d5",
     green: "#a6e3a1",
     red: "#f38ba8",
   },
@@ -261,6 +271,18 @@ for (const flavor of flavors) {
         assert.notEqual(await style(page, "#join", "background-image"), resting);
         assert.equal(await style(page, "#join", "color"), rgb(p.base));
         assert.equal(await style(page, "#success-status", "background-color"), rgb(p.green));
+        assert.equal(await style(page, "#success-status", "color"), rgb(p.base));
+        assert.equal(await style(page, "#destructive-status", "background-color"), rgb(p.red));
+        assert.equal(await style(page, "#destructive-status", "color"), rgb(p.base));
+        assert.equal(await style(page, "#info-status", "background-color"), rgb(p.blue));
+        assert.equal(await style(page, "#info-status", "color"), rgb(p.base));
+        assert.equal(await style(page, "#created-commit", "color"), rgb(p.teal));
+        assert.equal(await style(page, "#target-branch", "color"), rgb(p.blue));
+        assert.equal(await style(page, "#pull-branch", "color"), rgb(p.mauve));
+        assert.equal(
+          await style(page, "#range-border", "border-top-color"),
+          await style(page, "html", "--color-border-range"),
+        );
         assert.notEqual(await style(page, "#join-disabled", "color"), rgb(p.base));
         await mount(page, css, siteTheme);
         const searchRing = () => style(page, "#search-shell", "box-shadow");

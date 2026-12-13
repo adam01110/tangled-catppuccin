@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
 import { test } from "bun:test";
 import { compile, flavors, accents } from "../scripts/compile.ts";
 
@@ -25,12 +26,22 @@ test("every audited Svelte semantic token is exported", async () => {
   const tokens: string[] = JSON.parse(
     await readFile(new URL("fixtures/svelte-tokens.json", import.meta.url), "utf8"),
   );
-  if (process.env.TANGLED_SVELTE_SOURCE) {
-    const upstream = await readFile(process.env.TANGLED_SVELTE_SOURCE, "utf8");
+  const sourcePath = process.env.TANGLED_SVELTE_SOURCE;
+  if (sourcePath) {
+    const upstream = await readFile(sourcePath, "utf8");
+    const sources = [upstream];
+    for (const [, importPath] of upstream.matchAll(/@import\s+["']([^"']+\.css)["']/g)) {
+      if (importPath.startsWith(".")) {
+        sources.push(await readFile(resolve(dirname(sourcePath), importPath), "utf8"));
+      }
+    }
     const liveTokens = [
       ...new Set(
-        upstream.match(
-          /--color-(?:background|foreground|border|shadow|inverse|ansi|syntax|drawing)-[\w-]+(?=:)/g,
+        sources.flatMap(
+          (source) =>
+            source.match(
+              /--color-(?:background|foreground|border|shadow|inverse|ansi|syntax|drawing)-[\w-]+(?=:)/g,
+            ) ?? [],
         ),
       ),
     ];
