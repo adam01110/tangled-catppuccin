@@ -12,7 +12,7 @@
   in {
     treefmt = {
       projectRootFile = "flake.nix";
-      settings.global.excludes = ["node_modules/**" ".test-output/**" "tests/fixtures/**" "markdown-test.md" ".tack/*"];
+      settings.global.excludes = ["node_modules/**" ".test-output/**" "tests/fixtures/**" ".tack/*"];
 
       programs = {
         # keep-sorted start
