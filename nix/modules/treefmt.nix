@@ -18,7 +18,11 @@
         alejandra.enable = true;
         deadnix.enable = true;
         statix.enable = true;
-        yamlfmt.enable = true;
+
+        yamlfmt = {
+          enable = true;
+          settings.formatter.include_document_start = true;
+        };
       };
 
       settings.formatter.oxfmt = {
