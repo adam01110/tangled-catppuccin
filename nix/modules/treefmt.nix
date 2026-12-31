@@ -12,12 +12,22 @@
   in {
     treefmt = {
       projectRootFile = "flake.nix";
-      settings.global.excludes = ["node_modules/**" ".test-output/**" "tests/fixtures/**" ".tack/*"];
+      settings.global.excludes = ["node_modules/**" ".test-output/**" "tests/fixtures/**" "markdown-test.md" ".tack/*"];
 
       programs = {
+        # keep-sorted start
         alejandra.enable = true;
         deadnix.enable = true;
+        nixf-diagnose.enable = true;
         statix.enable = true;
+        # keep-sorted end
+
+        # keep-sorted start
+        keep-sorted.enable = true;
+        rumdl-format.enable = true;
+        tombi.enable = true;
+        yamllint.enable = true;
+        # keep-sorted end
 
         yamlfmt = {
           enable = true;
@@ -28,7 +38,7 @@
       settings.formatter.oxfmt = {
         command = getExe pkgs.oxfmt;
         options = ["--write"];
-        includes = ["*.css" "*.json" "*.less" "*.md" "*.toml" "*.ts"];
+        includes = ["*.css" "*.json" "*.less" "*.ts"];
       };
     };
   };
