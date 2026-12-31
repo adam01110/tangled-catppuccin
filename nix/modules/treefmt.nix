@@ -12,33 +12,43 @@
   in {
     treefmt = {
       projectRootFile = "flake.nix";
-      settings.global.excludes = ["node_modules/**" ".test-output/**" "tests/fixtures/**" ".tack/*"];
 
       programs = {
-        # keep-sorted start
+        # keep-sorted start block=yes
         alejandra.enable = true;
         deadnix.enable = true;
-        nixf-diagnose.enable = true;
-        statix.enable = true;
-        # keep-sorted end
-
-        # keep-sorted start
         keep-sorted.enable = true;
+        nixf-diagnose.enable = true;
         rumdl-format.enable = true;
+        statix.enable = true;
         tombi.enable = true;
-        yamllint.enable = true;
-        # keep-sorted end
-
         yamlfmt = {
           enable = true;
           settings.formatter.include_document_start = true;
         };
+        yamllint.enable = true;
+        # keep-sorted end
       };
 
-      settings.formatter.oxfmt = {
-        command = getExe pkgs.oxfmt;
-        options = ["--write"];
-        includes = ["*.css" "*.json" "*.less" "*.ts"];
+      settings = {
+        formatter = {
+          # keep-sorted start block=yes newline_separated=yes
+          oxfmt = {
+            command = getExe pkgs.oxfmt;
+            options = ["--write"];
+            includes = ["*.css" "*.json" "*.less" "*.ts"];
+          };
+          # keep-sorted end
+        };
+
+        global.excludes = [
+          # keep-sorted start
+          ".tack/*"
+          ".test-output/**"
+          "node_modules/**"
+          "tests/fixtures/**"
+          # keep-sorted end
+        ];
       };
     };
   };
